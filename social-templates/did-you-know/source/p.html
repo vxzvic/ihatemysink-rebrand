@@ -1,0 +1,55 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;font-family:Inter,sans-serif;position:relative;overflow:hidden;color:#08082E;
+ background:radial-gradient(120% 70% at 85% 0%,#d6eef4 0%,rgba(214,238,244,0) 60%),radial-gradient(90% 60% at 0% 100%,#cfe9f0 0%,rgba(207,233,240,0) 60%),linear-gradient(180deg,#FCFAF7,#eef6f8)}
+.a{position:absolute}.D{font-family:'Inter Display',Inter,sans-serif}
+.cube{position:absolute;border-radius:44px;background:linear-gradient(145deg,#3a3ae0,#1818BE 55%,#10108f);display:grid;place-items:center;color:#FCFAF7;font-weight:900;font-family:'Inter Display';
+ box-shadow:inset -14px -18px 30px rgba(8,8,46,.35),inset 10px 12px 24px rgba(255,255,255,.25),0 30px 60px rgba(24,24,190,.25)}
+.board{left:110px;top:470px;width:860px;height:800px;border-radius:44px;background:linear-gradient(160deg,#2b2bd6,#1818BE 60%,#1414a6);
+ box-shadow:0 40px 80px -20px rgba(24,24,190,.45),inset 0 2px 0 rgba(255,255,255,.25)}
+.paper{left:150px;top:540px;width:780px;height:690px;border-radius:26px;background:linear-gradient(180deg,#FFFFFF,#F3F2EE);box-shadow:0 6px 18px rgba(8,8,46,.18)}
+.clip{left:330px;top:448px;width:420px;height:120px}
+.bar{position:absolute;left:220px;width:640px;height:86px;display:flex;align-items:center}
+.bar .ic{width:92px;height:92px;border-radius:50%;background:#FCFAF7;border:6px solid #1818BE;display:grid;place-items:center;flex:none;position:relative;z-index:2;box-shadow:0 8px 16px rgba(24,24,190,.25)}
+.bar .ic svg{width:44px;height:44px}
+.bar .tx{margin-left:-30px;padding:0 26px 0 50px;height:72px;flex:1;border-radius:0 18px 18px 0;background:linear-gradient(90deg,#1818BE,#2a2ad2);color:#FCFAF7;display:flex;align-items:center;font-size:26px;box-shadow:0 10px 20px -6px rgba(24,24,190,.4)}
+.bar .tx b{font-weight:800;margin-right:8px}
+.btn{left:50%;transform:translateX(-50%);top:1080px;display:inline-flex;align-items:center;gap:14px;background:linear-gradient(180deg,#2a2ad2,#1818BE);color:#FCFAF7;font-weight:800;font-size:34px;padding:22px 40px 22px 26px;border-radius:999px;white-space:nowrap;
+ box-shadow:0 14px 28px -8px rgba(24,24,190,.6),inset 0 2px 0 rgba(255,255,255,.25)}
+.btn img{width:42px}
+.contact{left:50%;transform:translateX(-50%);top:1258px;background:#FCFAF7;border-radius:999px;padding:16px 34px;display:flex;gap:26px;align-items:center;font-size:25px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(8,8,46,.15)}
+.contact svg{width:24px;height:24px;margin-right:8px;vertical-align:-4px}
+.sep{width:2px;height:26px;background:#c9c9d8}
+</style></head><body><div id="r"></div>
+<script>
+const I={
+ counter:`<svg viewBox="0 0 24 24" fill="none" stroke="#1818BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>`,
+ clock:`<svg viewBox="0 0 24 24" fill="none" stroke="#1818BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+ wrench:`<svg viewBox="0 0 24 24" fill="none" stroke="#1818BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+ star:`<svg viewBox="0 0 24 24" fill="none" stroke="#1818BE" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>`};
+function go(X){document.getElementById('r').innerHTML=`
+ <div class="cube" style="right:-60px;top:250px;width:220px;height:220px;font-size:150px;transform:rotate(18deg);filter:blur(5px)">?</div>
+ <div class="cube" style="left:-70px;bottom:120px;width:200px;height:200px;font-size:130px;transform:rotate(-16deg);filter:blur(7px)">?</div>
+ <img class="a" src="drain-mark-blue.svg" style="left:60px;top:300px;width:90px;opacity:.9;filter:blur(3px);transform:rotate(20deg)">
+ <img class="a" src="logo-horizontal-blue.svg" style="left:70px;top:62px;width:250px">
+ <div class="a" style="right:70px;top:66px;font-size:24px;font-weight:600;color:#1818BE">ihatemysink.com</div>
+ <div class="a D" style="left:0;width:1080px;text-align:center;top:140px;font-weight:500;font-size:104px;letter-spacing:-.04em;line-height:1">${X.h1}</div>
+ <div class="a" style="left:0;width:1080px;text-align:center;top:236px;font-family:'Inter';font-style:italic;font-weight:900;font-size:184px;letter-spacing:-.05em;line-height:1;
+   background:linear-gradient(90deg,#1818BE 10%,#4a8fe0 60%,#73C3D5 95%);-webkit-background-clip:text;color:transparent;padding:0 40px 20px">${X.h2}</div>
+ <div class="a board"></div>
+ <div class="a paper"></div>
+ <svg class="a clip" viewBox="0 0 420 120"><defs>
+   <linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6e7ef"/><stop offset="1" stop-color="#c9cbd9"/></linearGradient>
+   <filter id="sh"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#08082E" flood-opacity=".3"/></filter></defs>
+   <g filter="url(#sh)"><path d="M160 30 a50 30 0 0 1 100 0 h120 a20 20 0 0 1 20 20 v20 a20 20 0 0 1 -20 20 h-60 l-20 22 h-180 l-20 -22 h-60 a20 20 0 0 1 -20 -20 v-20 a20 20 0 0 1 20 -20z" fill="url(#m)"/></g>
+   <circle cx="50" cy="60" r="7" fill="#8c8fa8"/><circle cx="370" cy="60" r="7" fill="#8c8fa8"/><ellipse cx="210" cy="26" rx="22" ry="9" fill="#c9cbd9"/></svg>
+ <div class="a" style="left:200px;top:610px;width:680px;text-align:center;font-size:30px;line-height:1.4">${X.intro}</div>
+ ${X.bars.map((b,i)=>`<div class="bar" style="top:${740+i*104}px"><div class="ic">${I[b[0]]}</div><div class="tx"><b>${b[1]}</b>${b[2]}</div></div>`).join('')}
+ <div class="a btn"><img src="drain-mark-white.svg">${X.btn}<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FCFAF7" stroke-width="2.6" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+ <div class="a contact"><span><svg viewBox="0 0 24 24" fill="none" stroke="#1818BE" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>1 (866) 790-6929</span><span class="sep"></span>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="#1818BE" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg>Florida &amp; Texas</span></div>`;}
+const EX={h1:'Did you',h2:'know?',intro:'<b style="color:#1818BE">I Hate My Sink!</b> replaces your kitchen sink <b>without</b> replacing your countertops.',
+ bars:[['counter','No demolition:','your countertops stay.'],['clock','One day:','most installs are done in a day.'],['wrench','Chips & cracks:','we repair those too.']],btn:'Book a Free Consultation'};
+const TP={h1:'Did you',h2:'know?',intro:'<b style="color:#1818BE">Bold lead-in</b> followed by the main fact in one or two lines.',
+ bars:[['counter','Point one:','short supporting detail.'],['clock','Point two:','short supporting detail.'],['wrench','Point three:','short supporting detail.']],btn:'Book a Free Consultation'};
+</script></body></html>
