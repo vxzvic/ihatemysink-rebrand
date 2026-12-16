@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:var(--H);background:#1818BE;font-family:Inter,sans-serif;color:#FCFAF7;position:relative;overflow:hidden}
+.a{position:absolute}
+.wm{right:-210px;bottom:-210px;width:600px;opacity:.06}
+.wm2{left:-120px;top:-120px;width:300px;opacity:.05}
+.stars{left:0;width:1080px;display:flex;justify-content:center;gap:14px}
+.stars svg{width:58px;height:58px}
+.q{left:110px;width:860px;text-align:center;font-size:var(--fs);line-height:1.32;letter-spacing:-.01em;font-weight:300;font-style:italic}
+.q b{font-weight:700;font-style:italic;background:linear-gradient(180deg,transparent 60%,rgba(115,195,213,.45) 60%,rgba(115,195,213,.45) 92%,transparent 92%)}
+.card{left:50%;width:var(--cw);transform:translateX(-50%) rotate(-1.6deg);background:#FCFAF7;border-radius:30px;overflow:hidden;
+ box-shadow:0 40px 80px -20px rgba(8,8,46,.55),0 12px 24px rgba(8,8,46,.25)}
+.hd{display:flex;align-items:center;gap:20px;padding:24px 30px}
+.av{width:72px;height:72px;border-radius:50%;background:#1818BE;color:#FCFAF7;display:grid;place-items:center;font-weight:700;font-size:28px;letter-spacing:.02em;flex:none}
+.nm{color:#08082E;font-weight:700;font-size:30px;letter-spacing:-.01em}
+.sub{color:#5a5a7a;font-size:20px;font-weight:500;margin-top:4px;display:flex;align-items:center;gap:8px}
+.sub svg{width:18px;height:18px}
+.mini{margin-left:auto;display:flex;gap:4px}.mini svg{width:24px;height:24px}
+.ph{width:100%;height:var(--ph);background:#73C3D5 center/cover no-repeat;position:relative}
+.ph.empty{background:repeating-linear-gradient(135deg,#dff1f5 0 22px,#d3ebf1 22px 44px);display:grid;place-items:center;color:#1818BE;font-weight:600;font-size:26px}
+.ft{display:flex;align-items:center;gap:30px;padding:22px 34px 26px;color:#08082E}
+.ft svg{width:44px;height:44px}
+.dots{margin-left:auto}
+.logo{left:50%;transform:translateX(-50%);width:330px}
+.logo svg{width:100%;height:auto;display:block}
+.ph-note{opacity:.9}
+</style></head><body>
+<img class="a wm" src="drain-mark-white.svg">
+<div id="root"></div>
+<script>
+const star=c=>`<svg viewBox="0 0 24 24"><path fill="${c}" d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg>`;
+const heart=`<svg viewBox="0 0 24 24"><path fill="#1818BE" d="M12 21s-8.5-5.2-8.5-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 3.2C20.5 15.8 12 21 12 21z"/></svg>`;
+const bub=`<svg viewBox="0 0 24 24" fill="none" stroke="#08082E" stroke-width="1.8" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 1 1-4-7.2 8.5 8.5 0 0 1 4 7.2zM20.5 11.5l.7 9-4.7-3"/></svg>`;
+const send=`<svg viewBox="0 0 24 24" fill="none" stroke="#08082E" stroke-width="1.8" stroke-linejoin="round"><path d="M21.5 2.5L10 14M21.5 2.5L14.5 21.5 10 14 2.5 9.5z"/></svg>`;
+const dots=`<svg class="dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill="#08082E"/><circle cx="12" cy="12" r="2" fill="#08082E"/><circle cx="12" cy="19" r="2" fill="#08082E"/></svg>`;
+const check=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#73C3D5"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#08082E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+async function go(H,filled){
+ document.body.style.setProperty('--H',H+'px');
+ const S=H>1500;
+ const logo='<img src="logo-horizontal-white.svg" style="width:100%;display:block">';
+ const quote=filled?`“After searching many months for someone who’d take on the job, we finally had our heavy old concrete sink replaced with a new one. <br><b>So much better! They did a great job.</b>”`
+  :`“Paste the customer’s review here. Keep it to three or four lines, then<br><b>bold the line that sells it.</b>”`;
+ const name=filled?'L. K. Solochek':'Customer Name', ini=filled?'LS':'AB';
+ const L=S?{st:240,q:345,fs:44,card:720,cw:720,ph:640,logo:1690}:{st:84,q:176,fs:38,card:440,cw:600,ph:520,logo:1218};
+ document.body.style.setProperty('--fs',L.fs+'px');document.body.style.setProperty('--cw',L.cw+'px');document.body.style.setProperty('--ph',L.ph+'px');
+ document.getElementById('root').innerHTML=`
+ <div class="a stars" style="top:${L.st}px">${star('#FCFAF7').repeat(5)}</div>
+ <div class="a q" style="top:${L.q}px">${quote}</div>
+ <div class="a card" style="top:${L.card}px">
+  <div class="hd"><div class="av">${ini}</div><div><div class="nm">${name}</div><div class="sub">${check}Happy homeowner</div></div>
+   <div class="mini">${star('#1818BE').repeat(5)}</div></div>
+  <div class="ph ${filled?'':'empty'}" style="${filled?"background-image:url(sink.jpg)":''}">${filled?'':'Drop the after photo here'}</div>
+  <div class="ft">${heart}${bub}${send}${dots}</div>
+ </div>
+ <div class="a logo" style="top:${L.logo}px">${logo}</div>`;
+ // fit quote: push card below quote if needed
+ const q=document.querySelector('.q'),c=document.querySelector('.card');
+ const qb=q.offsetTop+q.offsetHeight; if(qb+56>L.card) c.style.top=(qb+56)+'px';
+}
+</script></body></html>
