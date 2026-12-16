@@ -21,7 +21,7 @@ img=f'<image width="1080" height="602" href="data:image/jpeg;base64,{b64}" xlink
 fade='<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mk"><rect width="1080" height="602" fill="url(#f)"/></mask>'
 out['photo-faded']=svg(1080,602,f'<g mask="url(#mk)">{img}</g>',fade)
 for n,H in [('post',1350),('story',1920)]:
-    out[f'background-{n}']=svg(1080,H,f'<rect width="1080" height="{H}" fill="{N}"/><g mask="url(#mk)">{img}</g>',fade)
+    out[f'background-{n}']=svg(1080,H,f'<rect width="1080" height="{H}" fill="{B}"/><g mask="url(#mk)">{img}</g>',fade)
 # glass panel
 for n,h in [('post',769),('story',934)]:
     out[f'glass-panel-{n}']=svg(944,h+4,f'<rect x="2" y="2" width="940" height="{h}" rx="44" fill="{P}" fill-opacity=".16" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>')
