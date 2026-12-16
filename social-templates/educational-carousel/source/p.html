@@ -1,0 +1,116 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:6480px;height:1350px;font-family:Inter,sans-serif;position:relative;overflow:hidden;background:#FCFAF7}
+.a{position:absolute}.s{top:0;width:1080px;height:1350px;overflow:hidden}
+.B{background:#1818BE;color:#FCFAF7}.P{background:#FCFAF7;color:#08082E}.M{background:#08082E;color:#FCFAF7}
+.D{font-family:'Inter Display',Inter,sans-serif}
+.tag{display:flex;align-items:center;gap:12px;font-weight:700;font-size:21px;letter-spacing:.2em;text-transform:uppercase}
+.tag img{width:30px}
+.ph{background:#73C3D5 center/cover no-repeat}
+.ph.e{background:repeating-linear-gradient(135deg,#dff1f5 0 22px,#d3ebf1 22px 44px);display:grid;place-items:center;color:#1818BE;font-weight:600;font-size:24px;text-align:center}
+.M .ph.e,.B .ph.e{background:repeating-linear-gradient(135deg,#25259a 0 22px,#1f1f8c 22px 44px);color:#DCDDF3}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:700;font-size:22px;padding:12px 22px}
+.tile{position:absolute;border-radius:30px;padding:38px;overflow:hidden}
+.big{font-weight:800;letter-spacing:-.045em;line-height:.9}
+.t-h{font-weight:700;font-size:38px;letter-spacing:-.02em;line-height:1.1}
+.t-b{font-size:25px;line-height:1.4;margin-top:12px}
+.strike{background:linear-gradient(#1818BE,#1818BE) left 58%/100% 9px no-repeat}
+</style></head><body>
+<div id="r"></div>
+<svg id="line" class="a" style="left:0;top:0" width="6480" height="1350" viewBox="0 0 6480 1350"></svg>
+<script>
+const ph=(src,st,lbl,cls='')=>src?`<div class="a ph ${cls}" style="${st};background-image:url(${src})"></div>`:`<div class="a ph e ${cls}" style="${st}">${lbl||'Drop photo'}</div>`;
+const tag=(c)=>`<div class="a tag" style="left:80px;top:80px"><img src="drain-mark-${c}.svg">Sink School</div>`;
+function go(X){
+const r=document.getElementById('r');
+r.innerHTML=`
+<!-- 1 COVER -->
+<section class="a s B" style="left:0">
+ ${tag('white')}
+ <img class="a" src="logo-horizontal-white.svg" style="right:80px;top:76px;width:210px">
+ <div class="a D" style="left:80px;top:290px;width:510px;font-size:74px;line-height:1.02;letter-spacing:-.035em">
+  <span style="font-weight:300">${X.c1}</span><br><span style="font-weight:800">${X.c2}</span></div>
+ <div class="a" style="left:80px;top:720px;width:470px;font-size:28px;line-height:1.4;color:#DCDDF3">${X.c3}</div>
+ <svg class="a" style="left:610px;top:170px" width="420" height="780" viewBox="0 0 420 780"><path d="M10 20 L410 0 L360 760 L80 780 Z" fill="#FCFAF7"/></svg>
+ ${ph(X.cimg,'left:626px;top:186px;width:388px;height:748px;clip-path:polygon(1% 2%,99% 0%,86.5% 97.5%,18.5% 100%)','Drop cover<br>photo')}
+ <img class="a" src="drain-mark-white.svg" style="left:700px;top:985px;width:220px;transform:rotate(12deg)">
+ <div class="a" style="left:80px;bottom:70px;font-size:26px;font-weight:500;color:#DCDDF3">Swipe to find out →</div>
+</section>
+<!-- 2 MYTH -->
+<section class="a s P" style="left:1080px">
+ ${tag('blue')}
+ <svg class="a" style="left:80px;top:230px" width="200" height="160" viewBox="0 0 200 160"><path fill="#73C3D5" d="M0 160V96C0 40 30 8 82 0l8 26C62 36 48 56 46 84h40v76zM110 160V96c0-56 30-88 82-96l8 26c-28 10-42 30-44 58h40v76z"/></svg>
+ <div class="a" style="left:80px;top:440px;font-weight:700;font-size:24px;letter-spacing:.18em;text-transform:uppercase;color:#1818BE">${X.m0}</div>
+ <div class="a D" style="left:80px;top:495px;width:900px;font-size:84px;font-weight:600;line-height:1.12;letter-spacing:-.03em">${X.m1}</div>
+ <div class="a" style="right:100px;top:880px;transform:rotate(-8deg);border:6px solid #1818BE;color:#1818BE;border-radius:20px;padding:10px 34px;font-weight:900;font-size:76px;letter-spacing:.06em" class="D">MYTH</div>
+</section>
+<!-- 3 TRUTH -->
+<section class="a s M" style="left:2160px">
+ ${ph(X.timg,'left:0;top:0;width:1080px;height:760px','Drop a before / after photo')}
+ <div class="a" style="left:0;top:560px;width:1080px;height:200px;background:linear-gradient(transparent,#08082E)"></div>
+ ${X.ann?`
+ <div class="a" style="left:120px;top:150px"><span class="pill" style="background:#FCFAF7;color:#08082E">Same countertop</span></div>
+ <svg class="a" style="left:110px;top:205px" width="140" height="200"><path d="M70 0 C80 70 40 120 30 180" fill="none" stroke="#FCFAF7" stroke-width="4"/><circle cx="30" cy="180" r="9" fill="#FCFAF7"/></svg>
+ <div class="a" style="left:720px;top:90px"><span class="pill" style="background:#73C3D5;color:#08082E">New sink</span></div>
+ <svg class="a" style="left:740px;top:145px" width="120" height="260"><path d="M60 0 C40 90 50 170 70 250" fill="none" stroke="#73C3D5" stroke-width="4"/><circle cx="70" cy="250" r="9" fill="#73C3D5"/></svg>`:''}
+ <div class="a tag" style="left:80px;top:810px;color:#73C3D5"><img src="drain-mark-white.svg">The truth</div>
+ <div class="a D" style="left:80px;top:870px;width:920px;font-size:76px;font-weight:800;line-height:1.02;letter-spacing:-.035em">${X.t1}</div>
+ <div class="a" style="left:80px;top:1060px;width:820px;font-size:30px;line-height:1.4;color:#DCDDF3">${X.t2}</div>
+</section>
+<!-- 4 HOW -->
+<section class="a s P" style="left:3240px">
+ ${tag('blue')}
+ <div class="a D" style="left:80px;top:150px;width:900px;font-size:88px;line-height:1;letter-spacing:-.04em"><span style="font-weight:300">${X.h0a}</span><br><span style="font-weight:800;color:#1818BE">${X.h0b}</span></div>
+ <div class="a" style="left:133px;top:480px;width:6px;height:580px;background:#73C3D5;border-radius:3px"></div>
+ ${X.steps.map((s,i)=>`
+ <img class="a" src="drain-mark-blue.svg" style="left:94px;top:${450+i*280}px;width:84px;background:#FCFAF7;border-radius:50%;outline:10px solid #FCFAF7">
+ <div class="a" style="left:220px;top:${450+i*280}px;width:780px">
+  <div class="D" style="font-weight:700;font-size:56px;letter-spacing:-.025em">${s[0]}</div>
+  <div style="font-size:31px;line-height:1.4;color:#3a3a5a;margin-top:10px">${s[1]}</div></div>`).join('')}
+</section>
+<!-- 5 BENTO -->
+<section class="a s B" style="left:4320px">
+ ${tag('white')}
+ <div class="a D" style="left:80px;top:140px;font-size:80px;font-weight:800;letter-spacing:-.04em">${X.g0}</div>
+ <div class="tile" style="left:80px;top:290px;width:560px;height:430px;background:#73C3D5;color:#08082E">
+  <div class="big D" style="font-size:150px">${X.g1a}</div><div class="t-h" style="margin-top:26px;width:440px">${X.g1b}</div></div>
+ <div class="tile" style="left:664px;top:290px;width:336px;height:430px;padding:0">${ph(X.gimg,'inset:0','Drop photo')}</div>
+ <div class="tile" style="left:80px;top:744px;width:450px;height:440px;background:#FCFAF7;color:#08082E">
+  <div class="t-h">${X.g2a}</div><div class="t-b" style="color:#3a3a5a">${X.g2b}</div>
+  <img class="a" src="drain-mark-blue.svg" style="right:-60px;bottom:-60px;width:220px;opacity:.12"></div>
+ <div class="tile" style="left:554px;top:744px;width:446px;height:208px;background:#08082E">
+  <div class="t-h">${X.g3a}</div><div class="t-b" style="color:#DCDDF3;margin-top:8px">${X.g3b}</div></div>
+ <div class="tile" style="left:554px;top:976px;width:446px;height:208px;border:3px solid #73C3D5;padding:30px 34px">
+  <div class="t-h"><span class="D" style="font-weight:800;font-size:54px;letter-spacing:-.03em">${X.g4a}</span></div><div class="t-b" style="color:#DCDDF3;margin-top:6px;font-size:22px">${X.g4b}</div></div>
+</section>
+<!-- 6 CTA -->
+<section class="a s P" style="left:5400px">
+ ${tag('blue')}
+ <div class="a D" style="left:80px;top:250px;width:920px;font-size:128px;line-height:.98;letter-spacing:-.045em;color:#1818BE"><span style="font-weight:300">Hate your sink?</span><br><span style="font-weight:800">Change it.</span></div>
+ <div class="a" style="left:80px;top:560px;width:620px;font-size:32px;line-height:1.4;color:#3a3a5a">${X.e1}</div>
+ <div class="a" style="left:80px;top:720px"><span class="pill" style="background:#1818BE;color:#FCFAF7;font-size:32px;padding:24px 38px 24px 26px;gap:16px"><img src="drain-mark-white.svg" style="width:40px">Book your free consultation</span></div>
+ <div class="a" style="left:80px;top:870px;display:flex;align-items:center;gap:14px;font-size:27px;font-weight:600;color:#1818BE">
+  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1818BE" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>Save this for later</div>
+ <img class="a" src="drain-mark-blue.svg" style="left:760px;top:930px;width:240px">
+ <img class="a" src="logo-horizontal-blue.svg" style="right:80px;top:76px;width:210px">
+ <div class="a" style="left:80px;top:950px;font-size:26px;color:#3a3a5a">ihatemysink.com · 1 (866) 790-6929</div>
+</section>`;
+// continuous mineral line, from cover drain to CTA drain
+document.getElementById('line').innerHTML=`<path d="M880 1170 C 960 1250, 1020 1260, 1080 1240 S 1500 1150, 1700 1250 S 2050 1330, 2160 1290
+ S 2700 1180, 3240 1250 S 3700 1320, 4000 1260 S 4200 1200, 4320 1240
+ S 4700 1330, 5000 1290 S 5300 1240, 5400 1250 S 6000 1290, 6190 1140"
+ fill="none" stroke="#73C3D5" stroke-width="7" stroke-linecap="round"/>`;
+}
+const EX={c1:'Can you replace<br>a sink',c2:'without new countertops?',c3:'Most people think the answer is no. Here’s the real answer.',cimg:'feature-clean.jpg',
+ m0:'What you’ve probably been told',m1:'<span class="strike">“The countertop has</span> <span class="strike">to come off to get the</span> <span class="strike">old sink out.”</span>',
+ timg:'hero.webp',ann:1,t1:'We replace the sink. Your countertop stays.',t2:'No demolition. We swap the sink without destroying your cabinetry or countertops.',
+ h0a:'Here’s how',h0b:'it works.',steps:[['We protect your kitchen','Our protective drapery keeps dust away from the rest of your kitchen.'],['We swap the sink','The old sink comes out and the new one goes in. Your countertop stays put.'],['You’re done in a day','Most installs are done in one day.']],
+ g0:'Good to know',g1a:'3,500+',g1b:'sinks installed in Florida & Texas',gimg:'after3.webp',g2a:'Want a bigger sink?',g2b:'We can cut into your countertop to fit a new size or style.',g3a:'Chips or cracks?',g3b:'We repair those too.',g4a:'10+ years',g4b:'How long a good sink and faucet should last (Eclipse Stainless).',
+ e1:'1-day, demolition-free sink replacement. Keep the countertops you already love.'};
+const TP={c1:'Start with<br>a question',c2:'your customers ask.',c3:'One line that teases the answer.',cimg:'',
+ m0:'What you’ve probably been told',m1:'<span class="strike">“The common belief,</span> <span class="strike">in the customer’s</span> <span class="strike">own words.”</span>',
+ timg:'',ann:0,t1:'The real answer in one bold line.',t2:'One or two sentences that back it up. Use a claim from the website.',
+ h0a:'Here’s how',h0b:'it works.',steps:[['First step','Explain it in one short sentence.'],['Second step','Explain it in one short sentence.'],['Third step','Explain it in one short sentence.']],
+ g0:'Good to know',g1a:'0,000+',g1b:'Short label for the big number',gimg:'',g2a:'Question people ask?',g2b:'A short, helpful answer in one or two lines.',g3a:'Quick fact?',g3b:'Short answer.',g4a:'Stat',g4b:'What it means, with the source.',
+ e1:'One line that ties the lesson back to what we do.'};
+</script></body></html>
