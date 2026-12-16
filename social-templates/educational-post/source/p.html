@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;font-family:Inter,sans-serif;position:relative;overflow:hidden;background:#FCFAF7;color:#08082E}
+.a{position:absolute}.D{font-family:'Inter Display',Inter,sans-serif}
+.tag{display:flex;align-items:center;gap:12px;font-weight:700;font-size:21px;letter-spacing:.2em;text-transform:uppercase;color:#1818BE}
+.tag img{width:30px}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:700;font-size:22px;padding:11px 22px}
+.ph{background:#73C3D5 center/cover no-repeat;border-radius:32px;overflow:hidden}
+.ph.e{background:repeating-linear-gradient(135deg,#dff1f5 0 22px,#d3ebf1 22px 44px);display:grid;place-items:center;color:#1818BE;font-weight:600;font-size:26px}
+.blue{left:0;top:968px;width:1080px;height:382px;background:#1818BE;color:#FCFAF7}
+.st{position:absolute;top:56px;width:290px}
+.st .ic{width:76px;height:76px;border-radius:50%;background:#FCFAF7;display:grid;place-items:center;position:relative;z-index:2}
+.st .ic img{width:52px}
+.st h3{font-family:'Inter Display',Inter;font-weight:700;font-size:36px;letter-spacing:-.02em;margin-top:22px}
+.st p{font-size:23px;line-height:1.4;color:#DCDDF3;margin-top:8px}
+</style></head><body><div id="r"></div>
+<script>
+function go(X){document.getElementById('r').innerHTML=`
+ <div class="a tag" style="left:80px;top:72px"><img src="drain-mark-blue.svg">Sink School</div>
+ <img class="a" src="logo-horizontal-blue.svg" style="right:80px;top:68px;width:210px">
+ <div class="a D" style="left:80px;top:150px;width:920px;font-size:76px;line-height:1.02;letter-spacing:-.04em">
+  <span style="font-weight:300">${X.q1}</span><br><span style="font-weight:800;color:#1818BE">${X.q2}</span></div>
+ <div class="a" style="left:80px;top:${X.ansTop}px;display:flex;align-items:center;gap:20px">
+  <span class="pill D" style="background:#73C3D5;color:#08082E;font-size:30px;padding:12px 26px;font-weight:800">${X.a1}</span>
+  <span style="font-size:28px;line-height:1.35;color:#3a3a5a;width:700px">${X.a2}</span></div>
+ ${X.img?`<div class="a ph" style="left:80px;top:${X.phTop}px;width:920px;height:${900-X.phTop}px;background-image:url(${X.img});background-position:center 62%"></div>`
+   :`<div class="a ph e" style="left:80px;top:${X.phTop}px;width:920px;height:${900-X.phTop}px">Drop a before / after photo here</div>`}
+ ${X.ann?`
+  <div class="a" style="left:120px;top:${X.phTop+36}px"><span class="pill" style="background:#FCFAF7;color:#08082E">Same countertop</span></div>
+  <svg class="a" style="left:150px;top:${X.phTop+86}px" width="240" height="110"><path d="M60 0 C70 50 120 80 190 80" fill="none" stroke="#FCFAF7" stroke-width="4"/><circle cx="190" cy="80" r="9" fill="#FCFAF7"/></svg>
+  <div class="a" style="right:120px;top:${X.phTop+36}px"><span class="pill" style="background:#1818BE;color:#FCFAF7">New sink</span></div>
+  <svg class="a" style="left:780px;top:${X.phTop+88}px" width="120" height="200"><path d="M70 0 C50 70 50 130 60 190" fill="none" stroke="#1818BE" stroke-width="4"/><circle cx="60" cy="190" r="9" fill="#1818BE"/></svg>`:''}
+ <div class="a blue">
+  <div class="a tag" style="left:80px;top:-2px;transform:translateY(-50%);background:#FCFAF7;padding:12px 22px;border-radius:999px;font-size:19px"><img src="drain-mark-blue.svg" style="width:26px">How it works</div>
+  <svg class="a" style="left:118px;top:94px" width="640" height="6"><line x1="0" y1="3" x2="640" y2="3" stroke="#73C3D5" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/></svg>
+  ${X.steps.map((s,i)=>`<div class="st" style="left:${80+i*320}px"><div class="ic"><img src="drain-mark-blue.svg"></div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}
+  <div class="a" style="left:80px;top:318px;display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600">
+   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FCFAF7" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>Save this for later</div>
+  <div class="a" style="right:80px;top:320px;font-size:22px;color:#DCDDF3">ihatemysink.com · 1 (866) 790-6929</div>
+ </div>`;}
+const EX={q1:'Can you replace a sink',q2:'without new countertops?',ansTop:370,a1:'Yes.',a2:'We replace the sink without destroying your cabinetry or countertops.',img:'hero.webp',phTop:470,ann:1,
+ steps:[['Protect','Our drapery keeps dust out of the rest of your kitchen.'],['Swap','Old sink out, new sink in. Your countertop stays put.'],['Done','Most installs are done in one day.']]};
+const TP={q1:'Ask the question',q2:'your customers ask.',ansTop:370,a1:'Yes.',a2:'The short answer in one line. Use a claim from the website.',img:'',phTop:470,ann:0,
+ steps:[['Step one','Explain it in one short line.'],['Step two','Explain it in one short line.'],['Step three','Explain it in one short line.']]};
+</script></body></html>
