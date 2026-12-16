@@ -1,0 +1,73 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+.a{position:absolute}
+.blue{background:#1818BE;color:#FCFAF7}.por{background:#FCFAF7;color:#08082E}
+.tag{left:80px;top:84px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:22px;letter-spacing:.18em;text-transform:uppercase}
+.tag img{width:34px}
+.logo{right:80px;top:84px;width:230px}
+.h1{font-weight:800;letter-spacing:-.035em;line-height:1.0}
+.lt{font-weight:300}
+.body{font-weight:400;font-size:36px;line-height:1.38;letter-spacing:-.01em}
+.ph{background:#73C3D5 center/cover no-repeat;border-radius:28px}
+.ph.empty{background:repeating-linear-gradient(135deg,#dff1f5 0 22px,#d3ebf1 22px 44px);display:grid;place-items:center;color:#1818BE;font-weight:600;font-size:28px}
+.blue .ph.empty{background:repeating-linear-gradient(135deg,#2a2ad0 0 22px,#2323c6 22px 44px);color:#DCDDF3}
+.num{font-weight:800;font-size:260px;letter-spacing:-.06em;line-height:.8;color:#73C3D5}
+.rule{height:4px;background:#73C3D5;width:96px}
+.box{border-radius:28px;padding:44px 48px}
+.myth{background:#ECEBF7}.truth{background:#1818BE;color:#FCFAF7}
+.lab{font-weight:700;font-size:22px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+.strike{text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:#1818BE}
+.foot{left:80px;bottom:70px;font-size:26px;font-weight:400;opacity:.85}
+.cta{display:inline-flex;align-items:center;gap:16px;background:#FCFAF7;color:#08082E;font-weight:700;font-size:32px;padding:24px 38px 24px 26px;border-radius:999px}
+.cta img{width:40px}
+.save{display:flex;align-items:center;gap:16px;font-size:28px;font-weight:500}
+.save svg{width:40px;height:40px}
+.wm{width:640px;opacity:.07}
+.hl{background:linear-gradient(180deg,transparent 62%,rgba(115,195,213,.5) 62%,rgba(115,195,213,.5) 92%,transparent 92%)}
+</style></head><body><div id="r"></div>
+<script>
+const T=(dark)=>`<div class="a tag"><img src="drain-mark-${dark?'white':'blue'}.svg">Sink School</div><img class="a logo" src="logo-horizontal-${dark?'white':'blue'}.svg">`;
+const ph=(src,st,label)=>src?`<div class="a ph" style="${st};background-image:url(${src})"></div>`:`<div class="a ph empty" style="${st}">${label||'Drop a photo here'}</div>`;
+const SAVE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>`;
+const S={
+cover:(d)=>`<div class="a blue" style="inset:0">${T(1)}
+ <img class="a wm" src="drain-mark-white.svg" style="right:-220px;top:300px">
+ <div class="a h1" style="left:80px;top:230px;width:920px;font-size:92px">${d.title}</div>
+ ${ph(d.img,'left:80px;top:760px;width:920px;height:440px','Drop a cover photo here')}
+ <div class="a foot">${d.foot}</div></div>`,
+myth:(d)=>`<div class="a por" style="inset:0">${T(0)}
+ <div class="a rule" style="left:80px;top:230px"></div><div class="a h1 c1" style="left:80px;top:272px;width:920px;font-size:84px">${d.title}</div>
+ <div class="a box myth c2" style="left:80px;top:0;width:920px"><div class="lab" style="color:#1818BE">The myth</div><div class="body" style="font-size:46px"><span class="${d.blank?'':'strike'}">${d.myth}</span></div></div>
+ <div class="a box truth c3" style="left:80px;top:0;width:920px"><div class="lab" style="color:#73C3D5">The truth</div><div class="body" style="font-size:50px;font-weight:600;line-height:1.25">${d.truth}</div></div>
+ <div class="a foot" style="color:#4a4a6a">${d.foot}</div></div>`,
+point:(d)=>`<div class="a ${d.dark?'blue':'por'}" style="inset:0">${T(d.dark)}
+ <div class="a rule" style="left:80px;top:230px"></div>
+ <div class="a h1 c1" style="left:80px;top:272px;width:900px;font-size:84px">${d.title}</div>
+ <div class="a body c2" style="left:80px;top:0;width:880px;${d.dark?'color:#DCDDF3':'color:#3a3a5a'}">${d.body}</div>
+ ${ph(d.img,'left:80px;top:0;width:920px;height:0')}</div>`,
+cta:(d)=>`<div class="a blue" style="inset:0">${T(1)}
+ <img class="a wm" src="drain-mark-white.svg" style="right:-240px;bottom:-240px">
+ <div class="a h1" style="left:80px;top:360px;width:920px;font-size:104px"><span class="lt">${d.l1}</span><br>${d.l2}</div>
+ <div class="a body" style="left:80px;top:610px;width:860px;color:#DCDDF3">${d.body}</div>
+ <div class="a" style="left:80px;top:830px"><span class="cta"><img src="drain-mark-blue.svg">${d.btn}</span></div>
+ <div class="a save" style="left:80px;top:990px">${SAVE}${d.save}</div>
+ <div class="a foot">ihatemysink.com · 1 (866) 790-6929</div></div>`};
+const EX=[
+ ['cover',{title:'Do you have to rip out your countertops to <span class="hl">replace a sink?</span>',img:'hero.webp',foot:'Swipe for the answer →'}],
+ ['myth',{title:'What most people are told:',myth:'“The countertop has to come off to get the old sink out.”',truth:'We replace your sink without removing your countertops. Same countertop, new sink.',truthTop:740,foot:'Source: ihatemysink.com'}],
+ ['point',{n:'01',title:'No demolition, no mess.',body:'Our protective drapery keeps dust away from the rest of your kitchen while we work.',bodyTop:660,img:'feature-clean.jpg',imgTop:860}],
+ ['point',{dark:1,n:'02',title:'Most installs are done in one day.',body:'Want a bigger sink or a new style? We can cut into your countertop to fit it.',bodyTop:740,img:'after3.webp',imgTop:920}],
+ ['cta',{l1:'Hate your sink?',l2:'Change it.',body:'1-day, demolition-free sink replacement. Keep the countertops you already love.',btn:'Book your free consultation',save:'Save this for your next kitchen upgrade'}]];
+const TP=[
+ ['cover',{title:'Write the question your customers <span class="hl">keep asking.</span>',img:'',foot:'Swipe for the answer →'}],
+ ['myth',{blank:1,title:'Short setup line goes here',myth:'“The common belief, in the customer’s own words.”',truth:'The real answer, in one or two clear sentences.',truthTop:740,foot:'Source: ihatemysink.com'}],
+ ['point',{n:'01',title:'First takeaway in a few words.',body:'One or two sentences that explain it. Keep it under 25 words.',bodyTop:660,img:'',imgTop:860}],
+ ['point',{dark:1,n:'02',title:'Second takeaway in a few words.',body:'One or two sentences that explain it. Keep it under 25 words.',bodyTop:740,img:'',imgTop:920}],
+ ['cta',{l1:'Hate your sink?',l2:'Change it.',body:'One line that ties the lesson back to what we do.',btn:'Book your free consultation',save:'Save this for your next kitchen upgrade'}]];
+function go(i,ex){const [k,d]=(ex?EX:TP)[i];document.getElementById('r').innerHTML=S[k](d);
+ const q=c=>document.querySelector(c),bot=e=>e.offsetTop+e.offsetHeight;
+ if(k==='point'){const b=q('.c2');b.style.top=(bot(q('.c1'))+34)+'px';const p=q('.ph');const t=bot(b)+56;p.style.top=t+'px';p.style.height=(1350-90-t)+'px';}
+ if(k==='myth'){const m=q('.c2');m.style.top=(bot(q('.c1'))+56)+'px';const t=q('.c3');t.style.top=(bot(m)+24)+'px';}
+}
+</script></body></html>
