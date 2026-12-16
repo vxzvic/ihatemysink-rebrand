@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;background:#08082E;font-family:Inter,sans-serif;color:#FCFAF7}
+.a{position:absolute}
+.ph{inset:0;background:url(after3.webp) center 40%/cover}
+.sh{inset:0;background:linear-gradient(180deg,rgba(8,8,46,.55) 0%,rgba(8,8,46,.35) 25%,rgba(8,8,46,.62) 55%,rgba(8,8,46,.9) 100%)}
+.top{left:80px;right:80px;top:84px;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.ic{width:84px;height:84px;border-radius:50%;border:2px solid rgba(252,250,247,.85);display:grid;place-items:center}
+.ic img{width:44px;height:44px}
+.top span{width:300px}.top span:last-child{text-align:right}
+h1{left:80px;right:80px;top:470px;font-family:'Inter Display';font-weight:300;font-size:118px;line-height:1.02;letter-spacing:-.045em}
+h1 i{font-style:italic;color:#73C3D5;font-weight:300}
+.sub{left:80px;bottom:120px;width:520px;font-size:24px;line-height:1.45;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.btn{right:80px;bottom:118px;width:190px;height:90px;border-radius:45px;border:2px solid rgba(252,250,247,.9);display:grid;place-items:center}
+</style></head><body>
+<div class="a ph"></div><div class="a sh"></div>
+<div class="a top"><span>@ihatemysink</span><div class="ic"><img src="drain-mark-white.svg"></div><span id="cat"></span></div>
+<h1 class="a" id="h"></h1>
+<div class="a sub" id="s"></div>
+<div class="a btn"><svg width="78" height="30" viewBox="0 0 78 30" fill="none" stroke="#FCFAF7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h72M60 2l14 13-14 13"/></svg></div>
+<script>
+function go(X){document.getElementById('cat').textContent=X.cat;document.getElementById('h').innerHTML=X.h;document.getElementById('s').innerHTML=X.s;
+const h=document.getElementById('h');h.style.top=(860-h.offsetHeight)+'px';}
+const EX={cat:'Sink School',h:'4 things to know<br>before replacing<br><i>your sink</i>',s:'You can keep your countertops. Here’s how it works.'};
+const TP={cat:'Category',h:'Your headline<br>goes here with<br><i>an accent</i>',s:'A short supporting line goes here.'};
+</script></body></html>
