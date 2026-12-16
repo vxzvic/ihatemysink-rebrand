@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:var(--H);font-family:Inter,sans-serif;position:relative;overflow:hidden;background:#1818BE;color:#FCFAF7}
+.a{position:absolute}.D{font-family:'Inter Display',Inter,sans-serif}
+.orn{position:absolute;display:flex;flex-direction:column;align-items:center;transform-origin:top center}
+.orn .str{width:3px;background:#73C3D5}
+.orn .cap{width:var(--cw);height:var(--ch);background:#73C3D5;border-radius:6px 6px 3px 3px;margin-bottom:-4px;position:relative;z-index:2}
+.orn .cap:before{content:'';position:absolute;left:50%;top:-14px;width:18px;height:18px;margin-left:-9px;border:3px solid #73C3D5;border-radius:50%}
+.flake{position:absolute}
+</style></head><body><div id="r"></div>
+<script>
+function rnd(s){return ()=>{s=(s*9301+49297)%233280;return s/233280}}
+function go(H,X){
+ document.body.style.setProperty('--H',H+'px');const S=H>1500, k=S?1.15:1, dy=S?120:0;
+ const orn=(x,len,d,img,rot)=>`<div class="orn" style="left:${x-d/2}px;top:0;width:${d}px;transform:rotate(${rot}deg);--cw:${d*.26}px;--ch:${d*.13}px">
+   <div class="str" style="height:${len}px"></div><div class="cap"></div><img src="${img}" style="width:${d}px;display:block"></div>`;
+ const hT=(S?1010:640), sub=hT+(S?400:330);const R=rnd(7);let fl='';
+ for(let i=0;i<46;i++){const x=R()*1080,y=R()*(S?1550:960)+20,sz=14+R()*42,o=.12+R()*.3;
+   const near=[[540,420*k+dy,230*k],[220,250*k+dy,110],[860,330*k+dy,140]].some(([cx,cy,r])=>Math.hypot(cx-x,cy-y)<r+sz);
+   if(near)continue; if(y>hT-40&&y<sub+120&&x>40&&x<1000)continue; fl+=`<img class="flake" src="drain-mark-white.svg" style="left:${x}px;top:${y}px;width:${sz}px;opacity:${o};transform:rotate(${R()*90}deg)">`;}
+ document.getElementById('r').innerHTML=fl+
+  orn(220,140*k+dy,130*k,'drain-mark-mineral.svg',4)+
+  orn(540,240*k+dy,300*k,'drain-mark-white.svg',-2)+
+  orn(860,200*k+dy,170*k,'drain-mark-white.svg',3)+
+ `<div class="a D" style="left:0;width:1080px;text-align:center;top:${hT}px;line-height:.92;letter-spacing:-.045em">
+   <div style="font-weight:300;font-size:${S?150:128}px">${X.h1}</div><div style="font-weight:800;font-size:${S?178:156}px">${X.h2}</div></div>
+  <div class="a" style="left:140px;width:800px;text-align:center;top:${sub}px;font-size:${S?36:32}px;line-height:1.4;color:#DCDDF3">${X.sub}</div>
+  <svg class="a" style="left:0;top:${H-(S?250:200)}px" width="1080" height="${S?250:200}" viewBox="0 0 1080 200" preserveAspectRatio="none">
+   <path d="M0 70 C 140 20, 260 30, 380 60 S 620 110, 760 70 S 980 10, 1080 50 V200 H0Z" fill="#FCFAF7"/></svg>
+  <img class="a" src="logo-horizontal-blue.svg" style="left:80px;top:${H-(S?120:92)}px;width:250px">
+  <div class="a" style="right:80px;top:${H-(S?114:86)}px;font-size:24px;color:#1818BE;font-weight:600">${X.sign}</div>`;
+}
+const EX={h1:'Merry',h2:'Christmas',sub:'Wishing you a warm, happy holiday season<br>and a kitchen you love in the new year.',sign:'Happy holidays from our team'};
+const TP={h1:'Short',h2:'Greeting',sub:'Your holiday message goes here. Keep it to one or two lines.',sign:'Sign-off line'};
+</script></body></html>
