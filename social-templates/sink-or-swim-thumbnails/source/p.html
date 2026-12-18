@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IDL;src:url(/usr/share/fonts/opentype/inter/InterDisplay-Light.otf)}
+@font-face{font-family:IM;src:url(/usr/share/fonts/opentype/inter/Inter-Medium.otf)}
+html,body{margin:0}
+.c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#08082E}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.sh{position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to top,rgba(8,8,46,.0) 0%,rgba(8,8,46,.5) 18%,rgba(8,8,46,.42) 40%,rgba(8,8,46,0) 100%)}
+.tx{position:absolute;left:84px;right:84px;bottom:330px;color:#FCFAF7}
+.k{font:13px/1 IM;font-size:24px;letter-spacing:.22em;text-transform:uppercase;opacity:.82;display:flex;align-items:center;gap:18px}
+.k i{display:block;width:44px;height:1.5px;background:#73C3D5}
+.t{font-family:IDL;font-size:132px;line-height:1;letter-spacing:-.035em;margin-top:30px}
+.lg{position:absolute;left:84px;bottom:250px;height:34px;opacity:.92}
+</style></head><body><div class="c"><div class="ph" id="ph"></div><div class="sh"></div>
+<div class="tx"><div class="k"><span>Sink or Swim</span><i></i><span id="ep"></span></div><div class="t" id="t"></div></div>
+<img class="lg" src="logo-horizontal-white.svg"></div>
+<script>
+const q=new URLSearchParams(location.search);
+document.getElementById('ph').style.backgroundImage=`url(stills/${q.get('f')}.jpg)`;
+if(q.get('pos'))document.getElementById('ph').style.backgroundPosition=q.get('pos');
+if(q.get('sz'))document.getElementById('ph').style.backgroundSize=q.get('sz');
+document.getElementById('ep').textContent=q.get('e');document.getElementById('t').textContent=q.get('t');
+</script></body></html>
