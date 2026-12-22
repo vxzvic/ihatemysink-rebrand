@@ -11,13 +11,13 @@ QA = [
 ("I’m not getting hot water.",
  "Most new faucet manufacturers have adapted to a cold flow with the handle pointed straight up, and hot pointed sideways, or towards you. To check this you want to turn the water on with the handle in the down position, let the water run for approximately 2-3 minutes, if not hot water then turn the handle in the opposite direction and repeat the process. If you’ve confirmed flow in both direction but still do not have hot water, check a bathroom faucet as more than likely you may be having a water heater issue."),
 ("Do I need to keep my basin rack in at all times?",
- "It is recommended to always have your basin rack in place. It helps not only prevent scratching and scuffs, but also acts as a slight cushion in the event a pot of water etc gets dropped into the sink to prevent sudden shock."),
+ "No. Your basin rack is designed to be used as needed, particularly when washing or scrubbing large pots and pans, to help protect your sink from scratches and scuffs. We recommend removing the rack when not in use, as food particles and debris can accumulate around the rubber feet, potentially causing stains. Clean both the rack and the sink regularly."),
 ("How do I care for my accessories?",
  "Most stainless accessories are dishwasher safe. It’s best to refer to the product guides (if provided) and adhere to their recommendations. Cutting boards should always be hand washed."),
 ("What do I do if I notice a slight drip under the sink?",
  "Although we take several steps to ensure the plumbing is sealed correctly and leak free, things happen. Please take a few pictures along with a short video of the drip (if possible) and send it to us immediately using the number you’ve received your correspondence from. That sends the info to our office, and directly to the installer(s). They will be able to guide you from there. Please note if severely leaking from a valve or faucet lines then immediately turn the water to your home off."),
-("My garbage disposal seems to be draining slow after putting waste down.",
- "Turn your faucet on and let a little bit of water build up. Then, pulsate your disposal to help clear any residual food particles from the unit. If it still isn’t draining properly, pull the black muffler piece from the flange leading down into your disposal. See if anything large is blocking. If issue persists, contact us."),
+("My garbage disposal seems to be draining slowly after putting waste down.",
+ "Run cold water and briefly operate your garbage disposal to help clear any residual food particles from the unit. Sometimes, the rubber baffle is stiff when new, restricting water flow and causing water to collect in the sink. With the disposal switched off and disconnected from power, you can use your Karran strainer stem, if provided and suitable for your model, to gently open the rubber baffle and allow water to drain more freely. If the issue persists, please contact us for assistance."),
 ]
 SPLIT = int(sys.argv[5]) if len(sys.argv)>5 else 4
 def qa(items):
