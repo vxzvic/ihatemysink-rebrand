@@ -19,20 +19,20 @@ css=f"""
 @page{{size:8.5in 11in;margin:0}}
 *{{box-sizing:border-box}}
 html,body{{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.pg{{width:816px;height:1056px;background:#FCFAF7;color:#08082E;font-family:I;position:relative;overflow:hidden}}
+.pg{{width:816px;height:1056px;background:#FDFCFA;color:#161727;font-family:I;position:relative;overflow:hidden}}
 .bar{{height:12px;background:#293B8F}}
 .in{{padding:46px 56px 0}}
 .ey{{font-weight:600;font-size:13px;letter-spacing:.06em;color:#293B8F;text-transform:uppercase}}
-h1{{font-family:ID;font-weight:600;font-size:{HS}px;line-height:1.0;letter-spacing:-.03em;margin:10px 0 0;color:#08082E}}
-h1 span{{color:#293B8F}}
+h1{{font-family:ID;font-weight:600;font-size:{HS}px;line-height:1.0;letter-spacing:-.03em;margin:10px 0 0;color:#161727}}
+h1 span{{color:#161727}}
 .ph{{width:100%;height:{PH}px;margin-top:22px;background:url(faq_photo_wide.jpg) center 60%/cover}}
 .cols{{display:flex;gap:36px;margin-top:22px}}
 .col{{flex:1;min-width:0}}
 .q{{border-top:1px solid #D9DBE6;padding-top:{G*0.55}px}}
 .q+.q{{margin-top:{G*0.55}px}}
-.q h2{{font-weight:600;font-size:{H}px;line-height:1.25;margin:0 0 5px;color:#293B8F;letter-spacing:-.005em}}
+.q h2{{font-weight:600;font-size:{H}px;line-height:1.25;margin:0 0 5px;color:#161727;letter-spacing:-.005em}}
 .q ul{{list-style:none;margin:0;padding:0 0 0 14px}}
-.q li{{position:relative;font-size:{B}px;line-height:{LH};color:#08082E}}
+.q li{{position:relative;font-size:{B}px;line-height:{LH};color:#161727}}
 .q li+li{{margin-top:5px}}
 .q li:before{{content:'';position:absolute;left:-13px;top:{B*LH/2-2}px;width:4px;height:4px;border-radius:50%;background:#293B8F}}
 """
