@@ -1,0 +1,42 @@
+import sys, html
+# Client-approved copy (verbatim from client screenshot). Two pages, large type for older readers.
+Q, B, LH, G = float(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4])
+QA = [
+("What is my warranty?",
+ "We provide a Florida standard one year warranty on labor. Product warranty varies by manufacturer and product line. Please refer to your specific model of product for the manufacturer warranty on damage and workmanship."),
+("How do I care for my sink?",
+ "Warm soap and water is the best starting treatment. For SS sinks, wash with soap and water and dry. Then you can shine with a stainless product recommended by the manufacturer, usually barkeepers friend etc. For Karran composite you want to use soap and water, dry and then drizzle on a little bit of luster oil and work it in with a few paper towels. Do this every couple of months, or as you see fit."),
+("I’m not getting hot water.",
+ "Most new faucet manufacturers have adapted to a cold flow with the handle pointed straight up, and hot pointed sideways, or towards you. To check this you want to turn the water on with the handle in the down position, let the water run for approximately 2-3 minutes, if not hot water then turn the handle in the opposite direction and repeat the process. If you’ve confirmed flow in both direction but still do not have hot water, check a bathroom faucet as more than likely you may be having a water heater issue."),
+("Do I need to keep my basin rack in at all times?",
+ "It is recommended to always have your basin rack in place. It helps not only prevent scratching and scuffs, but also acts as a slight cushion in the event a pot of water etc gets dropped into the sink to prevent sudden shock."),
+("How do I care for my accessories?",
+ "Most stainless accessories are dishwasher safe. It’s best to refer to the product guides (if provided) and adhere to their recommendations. Cutting boards should always be hand washed."),
+("What do I do if I notice a slight drip under the sink?",
+ "Although we take several steps to ensure the plumbing is sealed correctly and leak free, things happen. Please take a few pictures along with a short video of the drip (if possible) and send it to us immediately using the number you’ve received your correspondence from. That sends the info to our office, and directly to the installer(s). They will be able to guide you from there. Please note if severely leaking from a valve or faucet lines then immediately turn the water to your home off."),
+("My garbage disposal seems to be draining slow after putting waste down.",
+ "Turn your faucet on and let a little bit of water build up. Then, pulsate your disposal to help clear any residual food particles from the unit. If it still isn’t draining properly, pull the black muffler piece from the flange leading down into your disposal. See if anything large is blocking. If issue persists, contact us."),
+]
+SPLIT = 3
+def qa(items):
+    return "".join(f'<div class="q"><h2>{html.escape(q)}</h2><p>{html.escape(a)}</p></div>' for q, a in items)
+def page(items, first):
+    head = '<div class="eb">POST INSTALL</div><h1>Frequently Asked Questions</h1>' if first else '<div class="eb" style="margin-bottom:30px">POST INSTALL</div>'
+    return f'<section class="page"><div class="bar"></div><div class="in">{head}{qa(items)}</div></section>'
+css = f"""
+@font-face{{font-family:I;src:url(/usr/share/fonts/opentype/inter/Inter-Regular.otf);font-weight:400}}
+@font-face{{font-family:I;src:url(/usr/share/fonts/opentype/inter/Inter-SemiBold.otf);font-weight:600}}
+@font-face{{font-family:ID;src:url(/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf);font-weight:600}}
+@page{{size:8.5in 11in;margin:0}}
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{font-family:I;color:#161727;background:#FDFCFA}}
+.page{{width:816px;height:1056px;position:relative;overflow:hidden;background:#FDFCFA;page-break-after:always}}
+.bar{{height:12px;background:#293B8F}}
+.in{{padding:46px 64px 0}}
+.eb{{font:600 14px I;letter-spacing:.08em;color:#293B8F;text-transform:uppercase;margin-bottom:10px}}
+h1{{font:600 46px ID;letter-spacing:-.02em;line-height:1.05;margin-bottom:{G+4}px}}
+.q{{margin-bottom:{G}px}}
+h2{{font:600 {Q}px I;line-height:1.3;margin-bottom:6px}}
+p{{font-size:{B}px;line-height:{LH}}}
+"""
+open("p2v.html", "w").write(f"<!doctype html><html><head><meta charset=utf-8><style>{css}</style></head><body>{page(QA[:SPLIT],True)}{page(QA[SPLIT:],False)}</body></html>")
