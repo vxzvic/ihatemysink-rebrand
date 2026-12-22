@@ -6,6 +6,8 @@ QA = [
  "We provide a Florida standard one year warranty on labor. Product warranty varies by manufacturer and product line. Please refer to your specific model of product for the manufacturer warranty on damage and workmanship."),
 ("How do I care for my sink?",
  "Warm soap and water is the best starting treatment. For SS sinks, wash with soap and water and dry. Then you can shine with a stainless product recommended by the manufacturer, usually barkeepers friend etc. For Karran composite you want to use soap and water, dry and then drizzle on a little bit of luster oil and work it in with a few paper towels. Do this every couple of months, or as you see fit."),
+("My new stainless steel sink has a scratch. What should I do?",
+ "Don’t worry! Light scratches are a normal part of owning a stainless steel sink, even with careful use. Over the next few weeks, everyday use will naturally create fine scratches that gradually blend together, making the first scratch less noticeable. If you notice a deep scratch or gouge caused by one of our technicians during installation, please give us a call so we can assess the issue and assist you."),
 ("I’m not getting hot water.",
  "Most new faucet manufacturers have adapted to a cold flow with the handle pointed straight up, and hot pointed sideways, or towards you. To check this you want to turn the water on with the handle in the down position, let the water run for approximately 2-3 minutes, if not hot water then turn the handle in the opposite direction and repeat the process. If you’ve confirmed flow in both direction but still do not have hot water, check a bathroom faucet as more than likely you may be having a water heater issue."),
 ("Do I need to keep my basin rack in at all times?",
@@ -17,11 +19,11 @@ QA = [
 ("My garbage disposal seems to be draining slow after putting waste down.",
  "Turn your faucet on and let a little bit of water build up. Then, pulsate your disposal to help clear any residual food particles from the unit. If it still isn’t draining properly, pull the black muffler piece from the flange leading down into your disposal. See if anything large is blocking. If issue persists, contact us."),
 ]
-SPLIT = 3
+SPLIT = int(sys.argv[5]) if len(sys.argv)>5 else 4
 def qa(items):
     return "".join(f'<div class="q"><h2>{html.escape(q)}</h2><p>{html.escape(a)}</p></div>' for q, a in items)
 def page(items, first):
-    head = '<div class="eb">POST INSTALL</div><h1>Frequently Asked Questions</h1>' if first else '<div class="eb" style="margin-bottom:30px">POST INSTALL</div>'
+    head = '<div class="eb">POST INSTALL</div><h1>Frequently Asked Questions</h1>' 
     return f'<section class="page"><div class="bar"></div><div class="in">{head}{qa(items)}</div></section>'
 css = f"""
 @font-face{{font-family:I;src:url(/usr/share/fonts/opentype/inter/Inter-Regular.otf);font-weight:400}}
